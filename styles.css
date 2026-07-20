@@ -443,6 +443,34 @@ h3 {
 .onebit .score-main { color: var(--green); }
 .twobit .score-main { color: var(--blue); }
 
+.score-main em {
+  font-size: 0.22em;
+}
+
+.score-delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin: 0 0 20px;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+.score-delta .from { color: var(--muted); }
+.score-delta .arrow { color: var(--muted); }
+.score-delta .to { font-weight: 700; }
+.onebit .score-delta .to { color: var(--green); }
+.twobit .score-delta .to { color: var(--blue); }
+
+.score-delta .gain {
+  font-size: 0.82rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(17, 16, 14, 0.06);
+  color: var(--ink);
+}
+
 .score-line {
   max-width: 30rem;
   color: var(--muted);
@@ -450,6 +478,69 @@ h3 {
   font-size: clamp(1.35rem, 2vw, 2.2rem);
   line-height: 1.04;
 }
+
+.compare-lead {
+  margin: clamp(28px, 4vw, 44px) 0 20px;
+  max-width: 60rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.compare-lead code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: rgba(17, 16, 14, 0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.throughput-bars {
+  display: grid;
+  gap: 12px;
+  max-width: 60rem;
+}
+
+.tb-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 4rem;
+  align-items: center;
+  gap: 16px;
+}
+
+.tb-label,
+.tb-row strong {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.tb-label { color: var(--muted); }
+.tb-row strong { text-align: right; }
+.tb-row strong::after {
+  content: " t/s";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tb-track {
+  height: 20px;
+  background: rgba(17, 16, 14, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tb-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visible .tb-fill { width: var(--w); }
+
+.tb-fill.ar { background: var(--muted); }
+.tb-fill.onebit { background: var(--green); }
+.tb-fill.twobit { background: var(--blue); }
 
 dl {
   margin: 32px 0 0;
@@ -758,6 +849,14 @@ time {
     flex-direction: column;
     gap: 8px;
   }
+
+  .tb-row {
+    grid-template-columns: 6.5rem 1fr 3.4rem;
+    gap: 10px;
+  }
+
+  .tb-label,
+  .tb-row strong { font-size: 0.8rem; }
 
   .footer {
     flex-direction: column;

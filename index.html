@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
 
   <body>
@@ -51,7 +51,13 @@
         <div class="scoreboard">
           <article class="score onebit">
             <p class="score-tag">Bonsai-27B 1-bit Q1</p>
-            <div class="score-main"><span data-count="1.466">1.466</span><em>x</em></div>
+            <div class="score-main"><span data-count="28.67">28.67</span><em>tok/s</em></div>
+            <p class="score-delta">
+              <span class="from">19.55</span>
+              <span class="arrow">→</span>
+              <span class="to">28.67</span>
+              <span class="gain">+9.12 tok/s · 1.466×</span>
+            </p>
             <p class="score-line">Fresh AC-gated row4/TG-LUT release benchmark</p>
             <dl>
               <div><dt>AR decode</dt><dd>19.55 tok/s</dd></div>
@@ -63,7 +69,13 @@
 
           <article class="score twobit">
             <p class="score-tag">Ternary Bonsai-27B 2-bit Q2</p>
-            <div class="score-main"><span data-count="1.46">1.46</span><em>x</em></div>
+            <div class="score-main"><span data-count="19.68">19.68</span><em>tok/s</em></div>
+            <p class="score-delta">
+              <span class="from">13.51</span>
+              <span class="arrow">→</span>
+              <span class="to">19.68</span>
+              <span class="gain">+6.17 tok/s · 1.46×</span>
+            </p>
             <p class="score-line">Best exact full-Markov dSpark path</p>
             <dl>
               <div><dt>AR decode</dt><dd>13.51 tok/s</dd></div>
@@ -72,6 +84,30 @@
               <div><dt>Rounds</dt><dd>30</dd></div>
             </dl>
           </article>
+        </div>
+
+        <p class="compare-lead">Same 27B model, same M4&nbsp;Max, <code>temperature=0</code> — so the absolute tok/s are directly comparable. Both paths land at ~1.46×, but 1-bit is faster in raw throughput at every stage.</p>
+        <div class="throughput-bars" aria-label="Absolute decode throughput, AR vs dSpark, 1-bit vs 2-bit">
+          <div class="tb-row">
+            <span class="tb-label">1-bit AR</span>
+            <div class="tb-track"><div class="tb-fill ar" style="--w: 68.2%"></div></div>
+            <strong>19.55</strong>
+          </div>
+          <div class="tb-row">
+            <span class="tb-label">1-bit dSpark</span>
+            <div class="tb-track"><div class="tb-fill onebit" style="--w: 100%"></div></div>
+            <strong>28.67</strong>
+          </div>
+          <div class="tb-row">
+            <span class="tb-label">2-bit AR</span>
+            <div class="tb-track"><div class="tb-fill ar" style="--w: 47.1%"></div></div>
+            <strong>13.51</strong>
+          </div>
+          <div class="tb-row">
+            <span class="tb-label">2-bit dSpark</span>
+            <div class="tb-track"><div class="tb-fill twobit" style="--w: 68.6%"></div></div>
+            <strong>19.68</strong>
+          </div>
         </div>
 
         <div class="truth-note">
@@ -349,6 +385,6 @@ HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
       <a href="#top">Back to top</a>
     </footer>
 
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=3"></script>
   </body>
 </html>
