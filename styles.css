@@ -234,6 +234,54 @@ h3 {
   line-height: 1.5;
 }
 
+.models-title {
+  margin: clamp(36px, 5vw, 60px) 0 20px;
+}
+
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.models-grid article {
+  background: var(--cream);
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.model-role {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0;
+}
+
+.models-grid a {
+  font-family: var(--mono);
+  font-size: clamp(0.92rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.models-grid a:hover,
+.models-grid a:focus-visible {
+  color: var(--red);
+}
+
+.model-note {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
 .reproduce-note {
   margin-top: 22px;
   max-width: 70rem;
@@ -606,7 +654,8 @@ time {
 
   .work-list,
   .ref-grid,
-  .repro-steps {
+  .repro-steps,
+  .models-grid {
     grid-template-columns: 1fr;
   }
 

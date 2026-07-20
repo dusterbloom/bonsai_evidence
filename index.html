@@ -239,8 +239,10 @@ cargo build --release -p higgs</code></pre>
           </article>
           <article>
             <span>02 / Get the model</span>
-            <h3>PrismML Bonsai-27B Q1</h3>
-            <p>Point Higgs at PrismML's shipped Bonsai-27B affine 1-bit MLX artifact (a Qwen3.5-hybrid checkpoint, <code>bits=1</code>, <code>group_size=128</code>). Use the local directory path below as <code>&lt;bonsai-q1-dir&gt;</code>.</p>
+            <h3>Target + drafter from HF</h3>
+            <p>Pull the PrismML target and the matching dSpark drafter (see the model table below). Use the local snapshot dirs as <code>&lt;bonsai-q1-dir&gt;</code> and <code>&lt;drafter-dir&gt;</code>.</p>
+            <pre><code>hf download prism-ml/Bonsai-27B-mlx-1bit
+hf download peppi314/Bonsai-27B-dSpark-MLX-4bit</code></pre>
           </article>
           <article>
             <span>03 / Serve</span>
@@ -264,6 +266,30 @@ cargo build --release -p higgs</code></pre>
             <pre><code>HIGGS_BONSAI_TG_LUT4=0        # disable row4 LUT
 HIGGS_DFLASH_VERIFY_MODE=canonical
 HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
+          </article>
+        </div>
+
+        <h3 class="models-title">Models &amp; drafters</h3>
+        <div class="models-grid">
+          <article>
+            <p class="model-role">1-bit Q1 target</p>
+            <a href="https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit">prism-ml/Bonsai-27B-mlx-1bit</a>
+            <p class="model-note">PrismML's affine 1-bit MLX checkpoint (Qwen3.5-hybrid). The row4/TG-LUT default runs on this.</p>
+          </article>
+          <article>
+            <p class="model-role">2-bit ternary Q2 target</p>
+            <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-27B-mlx-2bit">prism-ml/Ternary-Bonsai-27B-mlx-2bit</a>
+            <p class="model-note">PrismML's ternary 2-bit MLX checkpoint. Feeds the exact row2/head dSpark path.</p>
+          </article>
+          <article>
+            <p class="model-role">dSpark drafter</p>
+            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit">peppi314/Bonsai-27B-dSpark-MLX-4bit</a>
+            <p class="model-note">The speculative drafter used for the Q1 headline. Pair it with the 1-bit target.</p>
+          </article>
+          <article>
+            <p class="model-role">dSpark drafter (exact)</p>
+            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit-exact">peppi314/Bonsai-27B-dSpark-MLX-4bit-exact</a>
+            <p class="model-note">Exact-path drafter variant for the ternary Q2 full-Markov measurements.</p>
           </article>
         </div>
 
