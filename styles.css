@@ -128,10 +128,10 @@ h1 {
   grid-column: 1;
   margin-bottom: 0;
   font-size: clamp(4rem, 13vw, 13.5rem);
-  line-height: 0.78;
-  letter-spacing: -0.095em;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   font-weight: 900;
-  max-width: 8.2ch;
+  max-width: 12ch;
 }
 
 h1 span {
