@@ -25,6 +25,8 @@
         <a href="#compare">1-bit / 2-bit</a>
         <a href="#work">What changed</a>
         <a href="#evidence">Evidence</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#about">About</a>
       </nav>
     </header>
 
@@ -212,8 +214,94 @@
         </div>
       </section>
 
+      <section id="reproduce" class="section reproduce reveal" aria-labelledby="reproduce-title">
+        <div class="section-label">06 / Reproduce</div>
+        <h2 id="reproduce-title">Run it on your own Mac.</h2>
+
+        <p class="reproduce-intro">
+          Everything here is a paired AR-vs-dSpark measurement on stock Apple Silicon. No cluster, no cloud. If you have an M-series Mac with enough memory for the 27B artifact, you can reproduce the scoreboard end to end.
+        </p>
+
+        <div class="repro-steps">
+          <article>
+            <span>00 / Prereqs</span>
+            <h3>Apple Silicon + Rust</h3>
+            <p>An M-series Mac on macOS 15, a Rust toolchain (<code>rustup</code>), Xcode command-line tools, and roughly 40&nbsp;GB free for the Bonsai-27B Q1 artifact. No Python runtime required.</p>
+          </article>
+          <article>
+            <span>01 / Get Higgs</span>
+            <h3>The dSpark branch</h3>
+            <p>Clone the fork and check out the defaults branch behind PR&nbsp;#225.</p>
+            <pre><code>git clone https://github.com/dusterbloom/higgs
+cd higgs
+git checkout preview/bonsai-q1-dspark-defaults
+cargo build --release -p higgs</code></pre>
+          </article>
+          <article>
+            <span>02 / Get the model</span>
+            <h3>PrismML Bonsai-27B Q1</h3>
+            <p>Point Higgs at PrismML's shipped Bonsai-27B affine 1-bit MLX artifact (a Qwen3.5-hybrid checkpoint, <code>bits=1</code>, <code>group_size=128</code>). Use the local directory path below as <code>&lt;bonsai-q1-dir&gt;</code>.</p>
+          </article>
+          <article>
+            <span>03 / Serve</span>
+            <h3>Row4 / TG-LUT default on</h3>
+            <p>The validated row4 verifier path is the default for affine 1-bit checkpoints — no flags needed.</p>
+            <pre><code>./target/release/higgs serve \
+  --model &lt;bonsai-q1-dir&gt; --port 8899</code></pre>
+          </article>
+          <article>
+            <span>04 / Benchmark</span>
+            <h3>Paired AR vs dSpark</h3>
+            <p>The speculative bench starts a fresh server per trial at <code>temperature=0</code> and emits the JSON contract used for every number on this page.</p>
+            <pre><code>cargo run --release -p higgs-bench \
+  --bin bench_speculative -- \
+  --model-name &lt;bonsai-q1-dir&gt; --port 8899</code></pre>
+          </article>
+          <article>
+            <span>05 / Escape hatches</span>
+            <h3>Turn the wins off</h3>
+            <p>Confirm the deltas are real by A/B-ing against the canonical path.</p>
+            <pre><code>HIGGS_BONSAI_TG_LUT4=0        # disable row4 LUT
+HIGGS_DFLASH_VERIFY_MODE=canonical
+HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
+          </article>
+        </div>
+
+        <p class="reproduce-note">
+          Full methodology, the JSON output contract, and the ternary Q2 path are in
+          <a href="benchmarking.md">benchmarking.md</a>,
+          <a href="BONSAI_Q1.md">BONSAI_Q1.md</a>, and
+          <a href="TERNARY_DSPARK_ROW2.md">TERNARY_DSPARK_ROW2.md</a>.
+          Absolute tok/s is thermally sensitive; quote <code>accept_len</code> and paired back-to-back runs on a non-throttling machine.
+        </p>
+      </section>
+
+      <section id="about" class="section about reveal" aria-labelledby="about-title">
+        <div class="section-label">07 / Author</div>
+        <h2 id="about-title">dusterbloom</h2>
+
+        <div class="about-grid">
+          <p class="about-lead">
+            Independent engineer working on fast, dependency-free local inference on Apple Silicon. I build and contribute the MLX kernels and speculative-decoding paths that this report measures.
+          </p>
+          <div class="about-body">
+            <p>
+              Most of the work behind these numbers landed as pull requests to <a href="https://github.com/panbanda/higgs">panbanda/higgs</a>: runtime JIT Metal kernels that run Bonsai-Q1 <code>bits=1</code> on vanilla MLX, DFlash/dSpark speculative decoding for the Qwen3.5 and Qwen3.6 families, streaming tool-call deltas, disk-backed prefix caching, and runtime model load/unload endpoints.
+            </p>
+            <p>
+              This site is the evidence ledger for the Bonsai-27B dSpark campaign — chat first, commits second, benchmarks last. Numbers are measured before they are claimed, and defaults follow the evidence.
+            </p>
+            <div class="about-links">
+              <a href="https://github.com/dusterbloom">github.com/dusterbloom</a>
+              <a href="https://github.com/dusterbloom/higgs">dusterbloom/higgs</a>
+              <a href="https://github.com/panbanda/higgs/pulls?q=author%3Adusterbloom">PRs to panbanda/higgs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section references reveal" aria-labelledby="refs-title">
-        <div class="section-label">06 / Review packet</div>
+        <div class="section-label">08 / Review packet</div>
         <h2 id="refs-title">Primary notes</h2>
         <div class="ref-grid">
           <a href="BONSAI_Q1.md">BONSAI_Q1.md</a>

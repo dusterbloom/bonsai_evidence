@@ -167,8 +167,108 @@ h3 {
 .work h2,
 .ladder h2,
 .evidence h2,
+.reproduce h2,
+.about h2,
 .references h2 {
   margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.reproduce-intro,
+.about-lead {
+  max-width: 44rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 2.2rem);
+  line-height: 1.12;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.repro-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.repro-steps article {
+  background: var(--cream);
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.repro-steps span {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.repro-steps p {
+  color: var(--muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.repro-steps pre {
+  margin: auto 0 0;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  overflow-x: auto;
+}
+
+.repro-steps pre code,
+.repro-steps p code,
+.reproduce-note code,
+.about-body code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.repro-steps pre code {
+  color: var(--cream);
+  white-space: pre;
+  line-height: 1.5;
+}
+
+.reproduce-note {
+  margin-top: 22px;
+  max-width: 70rem;
+  border-left: 4px solid var(--red);
+  padding: 16px 0 16px 18px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.42;
+}
+
+.reproduce-note a,
+.about-body a,
+.about-links a {
+  color: var(--red);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.about-body p {
+  color: var(--muted);
+  line-height: 1.52;
+  margin: 0 0 18px;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
 }
 
 .scoreboard {
@@ -469,6 +569,14 @@ time {
   }
 
   .work-list article:nth-child(2) { border-right: 0; }
+
+  .repro-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 680px) {
@@ -497,7 +605,8 @@ time {
   }
 
   .work-list,
-  .ref-grid {
+  .ref-grid,
+  .repro-steps {
     grid-template-columns: 1fr;
   }
 
