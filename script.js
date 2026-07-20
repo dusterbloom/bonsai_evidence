@@ -1,47 +1,45 @@
 (function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealItems = document.querySelectorAll('.reveal');
-  const counters = document.querySelectorAll('[data-count]');
+  const navLinks = Array.from(document.querySelectorAll('.nav a'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12 });
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-
-  function animateCounter(el) {
-    const end = Number.parseFloat(el.dataset.count);
-    if (!Number.isFinite(end)) return;
-
-    const decimals = el.dataset.count.includes('.') ? 3 : 0;
-    const start = performance.now();
-    const duration = 900;
-
-    function tick(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const value = end * eased;
-      el.textContent = value.toFixed(decimals).replace(/0+$/, '').replace(/\.$/, '');
-      if (t < 1) requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
+  function revealNow(item) {
+    item.classList.add('visible');
   }
 
-  const counterObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      animateCounter(entry.target);
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.7 });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(revealNow);
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealNow(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
 
-  counters.forEach((counter) => counterObserver.observe(counter));
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
 
-  document.querySelectorAll('.repro-steps pre').forEach((pre) => {
+  if ('IntersectionObserver' in window && sections.length) {
+    const navObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.2, 0.6] });
+
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  document.querySelectorAll('pre').forEach((pre) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
@@ -54,18 +52,19 @@
       } catch (err) {
         const range = document.createRange();
         range.selectNodeContents(code || pre);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
         document.execCommand('copy');
-        sel.removeAllRanges();
+        selection.removeAllRanges();
       }
+
       btn.textContent = 'Copied';
       btn.classList.add('copied');
       setTimeout(() => {
         btn.textContent = 'Copy';
         btn.classList.remove('copied');
-      }, 1600);
+      }, 1500);
     });
     pre.appendChild(btn);
   });

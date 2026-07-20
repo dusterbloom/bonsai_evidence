@@ -5,386 +5,364 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Bonsai X Higgs documents Bonsai-27B on Apple Silicon: 1-bit row4 TG-LUT wins, 2-bit ternary dSpark optimization, and the evidence ledger behind both."
+      content="BonsaiMeetsHiggs documents reproducible Bonsai-27B speedups on Apple Silicon: 1-bit row4/TG-LUT verification, 2-bit ternary row2 kernels, dSpark speculative decoding, and the evidence behind each claim."
     />
-    <title>BonsaiMeetsHiggs | Bonsai-27B evidence report</title>
+    <title>BonsaiMeetsHiggs | Verified Bonsai speed on Apple Silicon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
 
   <body>
     <header class="masthead" id="top">
-      <a class="wordmark" href="#top">BonsaiMeetsHiggs</a>
+      <a class="wordmark" href="#top" aria-label="BonsaiMeetsHiggs home">
+        <span>Bonsai</span><span>Meets</span><span>Higgs</span>
+      </a>
       <nav class="nav" aria-label="Primary">
+        <a href="#proof">Proof</a>
         <a href="#results">Results</a>
-        <a href="#compare">1-bit / 2-bit</a>
-        <a href="#work">What changed</a>
+        <a href="#system">System</a>
         <a href="#evidence">Evidence</a>
         <a href="#reproduce">Reproduce</a>
-        <a href="#about">About</a>
       </nav>
     </header>
 
     <main>
-      <section class="hero section reveal">
-        <div class="hero-grid">
-          <p class="kicker">Bonsai-27B / Apple Silicon / July 18-20, 2026</p>
-          <h1>
-            <span>BONSAI</span>
-            <span>+ HIGGS</span>
-          </h1>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Bonsai-27B / Apple Silicon / July 20, 2026</p>
+          <h1 id="hero-title">Bonsai meets Higgs.<span>A symphony in 2 bits.</span></h1>
           <p class="hero-copy">
-            PrismML ships Bonsai as MLX artifacts. Higgs runs them through the dSpark path those artifacts don’t use by default: a speculative default for Q1, and an exact row2/head default for ternary Q2 that reaches close to 1.5×.
+            Higgs takes PrismML's Bonsai MLX artifacts and makes the hot path explicit: low-bit Metal kernels, dSpark verification, and reproducible gates before any headline number ships.
           </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#results">See the numbers</a>
+            <a class="button secondary" href="#reproduce">Run the benchmark</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Headline measurements">
+          <div>
+            <span class="metric-label">1-bit Q1 dSpark</span>
+            <strong><span data-count="28.67">28.67</span> tok/s</strong>
+            <small>19.55 -> 28.67 decode, 1.466x</small>
+          </div>
+          <div>
+            <span class="metric-label">2-bit Q2 exact</span>
+            <strong><span data-count="19.68">19.68</span> tok/s</strong>
+            <small>13.51 -> 19.68 decode, 1.46x</small>
+          </div>
+          <div>
+            <span class="metric-label">Acceptance</span>
+            <strong><span data-count="90">90</span>%</strong>
+            <small>byte-exact output on the Q1 headline path</small>
+          </div>
+        </aside>
+      </section>
+
+      <section id="proof" class="section proof reveal" aria-labelledby="proof-title">
+        <div class="section-head">
+          <p class="eyebrow">01 / Proof Standard</p>
+          <h2 id="proof-title">Scientific discipline.</h2>
+          <p>
+            Every headline number on this page is tied to a paired AR-vs-dSpark run, fixed generation settings, hardware context, and an escape hatch that can turn the optimization off.
+          </p>
+        </div>
+        <div class="proof-grid">
+          <article>
+            <span>AC-gated</span>
+            <h3>Power state is part of the claim.</h3>
+            <p>Battery and OFF--ON--OFF runs remain diagnostic. The published Q1 headline is the fresh AC-backed row4/TG-LUT result.</p>
+          </article>
+          <article>
+            <span>Paired</span>
+            <h3>Same model, same prompt, same settings.</h3>
+            <p>Measurements compare autoregressive decode against dSpark decode at <code>temperature=0</code> on the same host.</p>
+          </article>
+          <article>
+            <span>Reversible</span>
+            <h3>Defaults have switches, not mystery.</h3>
+            <p>Row4 LUT, canonical verifier mode, and symmetric Q1 behavior can be disabled for direct A/B validation.</p>
+          </article>
         </div>
       </section>
 
       <section id="results" class="section results reveal" aria-labelledby="results-title">
-        <div class="section-label">01 / Results</div>
-        <h2 id="results-title">The scoreboard</h2>
+        <div class="section-head compact">
+          <p class="eyebrow">02 / Results</p>
+          <h2 id="results-title">Pushing the frontier.</h2>
+          <p>Q1 wins raw throughput. Q2 proves the ternary path is real, exact, and close enough to expose the next bottleneck.</p>
+        </div>
 
         <div class="scoreboard">
-          <article class="score onebit">
-            <p class="score-tag">Bonsai-27B 1-bit Q1</p>
+          <article class="score q1">
+            <div class="score-top">
+              <p>1-bit Q1 target</p>
+              <span>Breakthrough default</span>
+            </div>
             <div class="score-main"><span data-count="28.67">28.67</span><em>tok/s</em></div>
-            <p class="score-delta">
-              <span class="from">19.55</span>
-              <span class="arrow">→</span>
-              <span class="to">28.67</span>
-              <span class="gain">+9.12 tok/s · 1.466×</span>
-            </p>
-            <p class="score-line">Fresh AC-gated row4/TG-LUT release benchmark</p>
+            <p class="score-copy">Row4 storage plus TG-LUT M=5 verification makes draft acceptance pay off in wall-clock time.</p>
             <dl>
               <div><dt>AR decode</dt><dd>19.55 tok/s</dd></div>
               <div><dt>dSpark decode</dt><dd>28.67 tok/s</dd></div>
+              <div><dt>Decode speedup</dt><dd>1.466x</dd></div>
               <div><dt>Wall speedup</dt><dd>1.343x</dd></div>
-              <div><dt>Acceptance</dt><dd>90.0%, byte-exact</dd></div>
             </dl>
           </article>
 
-          <article class="score twobit">
-            <p class="score-tag">Ternary Bonsai-27B 2-bit Q2</p>
+          <article class="score q2">
+            <div class="score-top">
+              <p>2-bit ternary Q2 target</p>
+              <span>Exact path default</span>
+            </div>
             <div class="score-main"><span data-count="19.68">19.68</span><em>tok/s</em></div>
-            <p class="score-delta">
-              <span class="from">13.51</span>
-              <span class="arrow">→</span>
-              <span class="to">19.68</span>
-              <span class="gain">+6.17 tok/s · 1.46×</span>
-            </p>
-            <p class="score-line">Best exact full-Markov dSpark path</p>
+            <p class="score-copy">Strict ternary row2 MLP and head argmax kernels beat the old speculative path without relying on top-K shortcuts.</p>
             <dl>
               <div><dt>AR decode</dt><dd>13.51 tok/s</dd></div>
               <div><dt>dSpark decode</dt><dd>19.68 tok/s</dd></div>
               <div><dt>Accept length</dt><dd>4.23</dd></div>
-              <div><dt>Rounds</dt><dd>30</dd></div>
+              <div><dt>Spec rounds</dt><dd>30</dd></div>
             </dl>
           </article>
         </div>
 
-        <p class="compare-lead">Same 27B model, same M4&nbsp;Max, <code>temperature=0</code>, so the absolute tok/s are directly comparable. Both paths land at ~1.46×, but 1-bit is faster in raw throughput at every stage.</p>
-        <div class="throughput-bars" aria-label="Absolute decode throughput, AR vs dSpark, 1-bit vs 2-bit">
-          <div class="tb-row">
-            <span class="tb-label">1-bit AR</span>
-            <div class="tb-track"><div class="tb-fill ar" style="--w: 68.2%"></div></div>
-            <strong>19.55</strong>
+        <div class="chart-card reveal" aria-label="Decode throughput comparison">
+          <div class="chart-head">
+            <h3>Decode throughput</h3>
+            <p>Absolute tok/s, normalized against the fastest result.</p>
           </div>
-          <div class="tb-row">
-            <span class="tb-label">1-bit dSpark</span>
-            <div class="tb-track"><div class="tb-fill onebit" style="--w: 100%"></div></div>
-            <strong>28.67</strong>
+          <div class="throughput-bars">
+            <div class="bar-row">
+              <span>1-bit AR</span>
+              <div class="bar-track"><div class="bar-fill muted" style="--w: 68.2%"></div></div>
+              <strong>19.55</strong>
+            </div>
+            <div class="bar-row">
+              <span>1-bit dSpark</span>
+              <div class="bar-track"><div class="bar-fill q1" style="--w: 100%"></div></div>
+              <strong>28.67</strong>
+            </div>
+            <div class="bar-row">
+              <span>2-bit AR</span>
+              <div class="bar-track"><div class="bar-fill muted" style="--w: 47.1%"></div></div>
+              <strong>13.51</strong>
+            </div>
+            <div class="bar-row">
+              <span>2-bit dSpark</span>
+              <div class="bar-track"><div class="bar-fill q2" style="--w: 68.6%"></div></div>
+              <strong>19.68</strong>
+            </div>
           </div>
-          <div class="tb-row">
-            <span class="tb-label">2-bit AR</span>
-            <div class="tb-track"><div class="tb-fill ar" style="--w: 47.1%"></div></div>
-            <strong>13.51</strong>
-          </div>
-          <div class="tb-row">
-            <span class="tb-label">2-bit dSpark</span>
-            <div class="tb-track"><div class="tb-fill twobit" style="--w: 68.6%"></div></div>
-            <strong>19.68</strong>
-          </div>
-        </div>
-
-        <div class="truth-note">
-          <strong>Publication discipline:</strong> the 1-bit headline is now AC-backed: `19.55 → 28.67 tok/s` decode, `15.85 → 21.29 tok/s` wall, `1.466x` decode speedup, `1.343x` wall speedup, `90.00%` acceptance, and AR endpoint drift under the 3% gate. The older `29.31 tok/s` row4 result remains historical OFF--ON--OFF diagnostic evidence. The 2-bit `19.68 tok/s` result is the current apples-to-apples Fibonacci best against `13.51 tok/s` AR.
-        </div>
-      </section>
-
-      <section id="compare" class="section compare reveal" aria-labelledby="compare-title">
-        <div class="section-label">02 / Comparison</div>
-        <h2 id="compare-title">Same model size. Different economics.</h2>
-
-        <div class="comparison-grid">
-          <article>
-            <h3>1-bit Q1</h3>
-            <p class="verdict win">Breakthrough path</p>
-            <p>
-              The verifier became cheap enough to convert already-good draft acceptance into wall-clock speed. Row4 storage and TG-LUT M=5 kernels made the target verification shape the lever.
-            </p>
-          </article>
-          <article>
-            <h3>2-bit ternary Q2</h3>
-            <p class="verdict grind">Near target, not default</p>
-            <p>
-              Ternary Q2 improved from `13.87 tok/s` speculative to `19.68 tok/s`, but the last top-K proposal probes did not beat the exact full-Markov path. The remaining gap is not solved by shortlist polish.
-            </p>
-          </article>
-        </div>
-
-        <div class="matrix-wrap">
-          <table class="matrix" aria-label="Bonsai-27B 1-bit and 2-bit comparison">
-            <thead>
-              <tr>
-                <th>Axis</th>
-                <th>1-bit Q1</th>
-                <th>2-bit ternary Q2</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Best measured speedup</td>
-                <td>1.466x AC-gated, with 1.435x and 1.487x diagnostic predecessors</td>
-                <td>1.46x exact full-Markov</td>
-              </tr>
-              <tr>
-                <td>Core win</td>
-                <td>Native row4 TG-LUT verifier shares packed reads across M=5</td>
-                <td>Strict ternary row2 MLP plus ternary head argmax</td>
-              </tr>
-              <tr>
-                <td>Kernel evidence</td>
-                <td>M=5 row4: 1.479x and 1.532x on dominant MLP shapes</td>
-                <td>Full MLP: 1.391x; head argmax: 1.851x vs MLX qmm+argmax</td>
-              </tr>
-              <tr>
-                <td>Behavior markers</td>
-                <td>`tau=4.536`, 90% exact draft matches, byte-exact output</td>
-                <td>`accept_len=4.23`, `spec_rounds=30` across best probes</td>
-              </tr>
-              <tr>
-                <td>Default posture</td>
-                <td>Default row4/dSpark path with escape hatches</td>
-                <td>Exact row2/head dSpark path defaults on; losing top-K probes stay opt-in</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </section>
 
-      <section id="work" class="section work reveal" aria-labelledby="work-title">
-        <div class="section-label">03 / Work</div>
-        <h2 id="work-title">The grind, reduced to what mattered</h2>
-
-        <div class="work-list">
+      <section id="system" class="section system reveal" aria-labelledby="system-title">
+        <div class="section-head">
+          <p class="eyebrow">03 / What Changed</p>
+          <h2 id="system-title">Waste cutting.</h2>
+        </div>
+        <div class="system-grid">
           <article>
-            <span>Q1</span>
+            <span>01</span>
             <h3>Verifier reads became reusable.</h3>
-            <p>Row4 turned the verifier into the right shape: one packed target read feeding five FP32 accumulators. Acceptance did not need to improve; verification cost needed to fall.</p>
+            <p>Q1 row4 lets one packed target read feed five FP32 accumulators. Acceptance was already good; verifier cost was the blocker.</p>
           </article>
           <article>
-            <span>Q2</span>
-            <h3>Ternary math was real.</h3>
-            <p>The checkpoint was strict ternary affine: `q in {0,1,2}`, code 3 unused, `bias=-scale`, `weight=scale*(q-1)`. That justified custom row2 and head kernels.</p>
+            <span>02</span>
+            <h3>Ternary math became explicit.</h3>
+            <p>Q2 is strict ternary affine: <code>q in {0,1,2}</code>, code 3 unused, <code>bias=-scale</code>, and <code>weight=scale*(q-1)</code>.</p>
           </article>
           <article>
-            <span>Q2</span>
-            <h3>Head materialization was killed.</h3>
-            <p>The verifier-only `lm_head -> argmax` path avoided full `[5, vocab]` logits and moved end-to-end from `17.49` to `18.55`, then to `19.68 tok/s` with strict ternary head and split-K down.</p>
+            <span>03</span>
+            <h3>The head stopped materializing logits.</h3>
+            <p>The verifier-only <code>lm_head -> argmax</code> path avoids full <code>[5, vocab]</code> logits and moves work where the GPU wins.</p>
           </article>
           <article>
-            <span>Q2</span>
-            <h3>Top-K was scientifically useful, not victorious.</h3>
-            <p>Base top-16 containment was perfect on Fibonacci, but the fastest fused top-K Markov scorer reached `19.61 tok/s`, below the exact `19.68 tok/s` path. It stays opt-in.</p>
+            <span>04</span>
+            <h3>Top-K stayed evidence, not default.</h3>
+            <p>The best fused top-K Markov probe reached 19.61 tok/s, below the exact 19.68 tok/s path. Useful science, not the shipped default.</p>
           </article>
         </div>
       </section>
 
       <section class="section ladder reveal" aria-labelledby="ladder-title">
-        <div class="section-label">04 / Ternary ladder</div>
-        <h2 id="ladder-title">From 13.87 to 19.68 tok/s</h2>
-        <div class="ladder-bars" aria-label="Chronological ternary dSpark throughput ladder">
-          <div style="--w: 70%"><span>Old ternary dSpark</span><strong>13.87</strong></div>
-          <div style="--w: 71%"><span>Head argmax only</span><strong>14.03</strong></div>
-          <div style="--w: 89%"><span>Row2 MLP + GPU head reduce</span><strong>18.55</strong></div>
-          <div style="--w: 98%"><span>Row2 + split-K down</span><strong>19.29</strong></div>
-          <div style="--w: 100%"><span>Strict ternary head best</span><strong>19.68</strong></div>
-          <div style="--w: 99.6%"><span>Fused top-K Markov probe</span><strong>19.61</strong></div>
+        <div class="section-head compact">
+          <p class="eyebrow">04 / Ternary Campaign</p>
+          <h2 id="ladder-title">How Ternary got faster.</h2>
+          <p>The ladder shows where the 2-bit path gained real throughput, and where the last proposal experiments stopped short.</p>
+        </div>
+        <div class="ladder-track" aria-label="Chronological ternary dSpark throughput ladder">
+          <div class="ladder-item" style="--w: 70%">
+            <span>Old ternary dSpark</span><strong>13.87</strong>
+          </div>
+          <div class="ladder-item" style="--w: 71%">
+            <span>Head argmax only</span><strong>14.03</strong>
+          </div>
+          <div class="ladder-item" style="--w: 94%">
+            <span>Row2 MLP + GPU head reduce</span><strong>18.55</strong>
+          </div>
+          <div class="ladder-item" style="--w: 98%">
+            <span>Row2 + split-K down</span><strong>19.29</strong>
+          </div>
+          <div class="ladder-item winner" style="--w: 100%">
+            <span>Strict ternary head best</span><strong>19.68</strong>
+          </div>
+          <div class="ladder-item probe" style="--w: 99.6%">
+            <span>Fused top-K Markov probe</span><strong>19.61</strong>
+          </div>
         </div>
       </section>
 
       <section id="evidence" class="section evidence reveal" aria-labelledby="evidence-title">
-        <div class="section-label">05 / Evidence</div>
-        <h2 id="evidence-title">Chat first. Commits second. Benchmarks last.</h2>
-
+        <div class="section-head compact">
+          <p class="eyebrow">05 / Evidence Ledger</p>
+          <h2 id="evidence-title">Keep the trail visible.</h2>
+          <p>The trail separates provenance from performance claims, so old diagnostic wins do not get mistaken for current publication numbers.</p>
+        </div>
         <div class="timeline" aria-label="Chronological Bonsai evidence ledger">
           <article>
             <time>2026-04-01</time>
-            <h3>OpenCode and Claude Desktop traces</h3>
-            <p>Early Bonsai-1.7B Q1 load and ANE/GPU failure-analysis evidence. Useful provenance, not a Bonsai-27B throughput claim.</p>
+            <h3>Early Bonsai traces</h3>
+            <p>OpenCode and Claude Desktop evidence showed Bonsai-1.7B Q1 load behavior and Apple runtime failure modes.</p>
           </article>
           <article>
             <time>2026-07-14</time>
-            <h3>`da94a148` supports Bonsai-27B affine Q1</h3>
-            <p>First hard commit evidence for the Bonsai-27B affine-Q1 path in this implementation sequence.</p>
+            <h3>Affine Q1 support</h3>
+            <p><code>da94a148</code> becomes the first hard commit basis for Bonsai-27B affine-Q1 execution.</p>
           </article>
           <article>
             <time>2026-07-15</time>
-            <h3>dSpark integration commits land</h3>
-            <p>`69aef9d5` and `eb53c29e` establish the speculative execution and verifier-performance direction.</p>
+            <h3>dSpark integration</h3>
+            <p><code>69aef9d5</code> and <code>eb53c29e</code> establish paired target/drafter execution and verifier direction.</p>
           </article>
           <article>
             <time>2026-07-16</time>
-            <h3>Row4/TG-LUT basis lands</h3>
-            <p>`23bb97c1` and `8751c8bf` provide the commit-level basis for native Q1 verifier speed and paired dSpark lifecycle safety.</p>
+            <h3>Row4/TG-LUT basis</h3>
+            <p><code>23bb97c1</code> and <code>8751c8bf</code> provide the commit-level basis for the Q1 verifier speed path.</p>
           </article>
           <article>
-            <time>2026-07-18 to 2026-07-20</time>
+            <time>2026-07-18 - 2026-07-20</time>
             <h3>Ternary Q2 campaign</h3>
-            <p>CPU oracle, SIMD Q2 decode, row2 M=5 verifier, split-K down, strict ternary head, and top-K proposal probes culminate in `19.68 tok/s` best exact and `19.61 tok/s` best top-K probe.</p>
+            <p>CPU oracle, SIMD Q2 decode, row2 verifier, split-K down, strict ternary head, and top-K probes culminate in 19.68 tok/s exact.</p>
           </article>
         </div>
       </section>
 
       <section id="reproduce" class="section reproduce reveal" aria-labelledby="reproduce-title">
-        <div class="section-label">06 / Reproduce</div>
-        <h2 id="reproduce-title">Run it on your own Mac.</h2>
+        <div class="section-head">
+          <p class="eyebrow">06 / Reproduce</p>
+          <h2 id="reproduce-title">Don't try this at home.</h2>
+          <p>Use an M-series Mac with enough memory for Bonsai-27B, keep the host on AC power, and quote paired back-to-back runs with the emitted JSON contract.</p>
+        </div>
 
-        <p class="reproduce-intro">
-          Everything here is a paired AR-vs-dSpark measurement on stock Apple Silicon. No cluster, no cloud. If you have an M-series Mac with enough memory for the 27B artifact, you can reproduce the scoreboard end to end.
-        </p>
-
-        <div class="repro-steps">
+        <div class="steps">
           <article>
-            <span>00 / Prereqs</span>
-            <h3>Apple Silicon + Rust</h3>
-            <p>An M-series Mac on macOS 15, a Rust toolchain (<code>rustup</code>), Xcode command-line tools, and roughly 40&nbsp;GB free for the Bonsai-27B Q1 artifact. No Python runtime required.</p>
+            <span>00</span>
+            <h3>Prepare the host</h3>
+            <p>macOS 15, Xcode command-line tools, Rust via <code>rustup</code>, and roughly 40 GB free for the Q1 artifact.</p>
           </article>
           <article>
-            <span>01 / Get Higgs</span>
-            <h3>The dSpark branch</h3>
-            <p>Clone the fork and check out the defaults branch behind PR&nbsp;#225.</p>
+            <span>01</span>
+            <h3>Build Higgs</h3>
             <pre><code>git clone https://github.com/dusterbloom/higgs
 cd higgs
 git checkout preview/bonsai-q1-dspark-defaults
 cargo build --release -p higgs</code></pre>
           </article>
           <article>
-            <span>02 / Get the model</span>
-            <h3>Target + drafter from HF</h3>
-            <p>Pull the PrismML target and the matching dSpark drafter (see the model table below). Use the local snapshot dirs as <code>&lt;bonsai-q1-dir&gt;</code> and <code>&lt;drafter-dir&gt;</code>.</p>
+            <span>02</span>
+            <h3>Download the paired artifacts</h3>
             <pre><code>hf download prism-ml/Bonsai-27B-mlx-1bit
 hf download peppi314/Bonsai-27B-dSpark-MLX-4bit</code></pre>
           </article>
           <article>
-            <span>03 / Serve</span>
-            <h3>Row4 / TG-LUT default on</h3>
-            <p>The validated row4 verifier path is the default for affine 1-bit checkpoints. No flags needed.</p>
+            <span>03</span>
+            <h3>Serve with the default verifier path</h3>
             <pre><code>./target/release/higgs serve \
   --model &lt;bonsai-q1-dir&gt; --port 8899</code></pre>
           </article>
           <article>
-            <span>04 / Benchmark</span>
-            <h3>Paired AR vs dSpark</h3>
-            <p>The speculative bench starts a fresh server per trial at <code>temperature=0</code> and emits the JSON contract used for every number on this page.</p>
+            <span>04</span>
+            <h3>Benchmark paired decode</h3>
             <pre><code>cargo run --release -p higgs-bench \
   --bin bench_speculative -- \
   --model-name &lt;bonsai-q1-dir&gt; --port 8899</code></pre>
           </article>
           <article>
-            <span>05 / Escape hatches</span>
-            <h3>Turn the wins off</h3>
-            <p>Confirm the deltas are real by A/B-ing against the canonical path.</p>
-            <pre><code>HIGGS_BONSAI_TG_LUT4=0        # disable row4 LUT
+            <span>05</span>
+            <h3>A/B the defaults</h3>
+            <pre><code>HIGGS_BONSAI_TG_LUT4=0
 HIGGS_DFLASH_VERIFY_MODE=canonical
-HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
+HIGGS_BONSAI_SYMMETRIC_Q1=0</code></pre>
           </article>
         </div>
 
-        <h3 class="models-title">Models &amp; drafters</h3>
-        <div class="models-grid">
-          <article>
-            <p class="model-role">1-bit Q1 target</p>
-            <a href="https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit">prism-ml/Bonsai-27B-mlx-1bit</a>
-            <p class="model-note">PrismML's affine 1-bit MLX checkpoint (Qwen3.5-hybrid). The row4/TG-LUT default runs on this.</p>
-          </article>
-          <article>
-            <p class="model-role">2-bit ternary Q2 target</p>
-            <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-27B-mlx-2bit">prism-ml/Ternary-Bonsai-27B-mlx-2bit</a>
-            <p class="model-note">PrismML's ternary 2-bit MLX checkpoint. Feeds the exact row2/head dSpark path.</p>
-          </article>
-          <article>
-            <p class="model-role">dSpark drafter</p>
-            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit">peppi314/Bonsai-27B-dSpark-MLX-4bit</a>
-            <p class="model-note">The speculative drafter used for the Q1 headline. Pair it with the 1-bit target.</p>
-          </article>
-          <article>
-            <p class="model-role">dSpark drafter (exact)</p>
-            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit-exact">peppi314/Bonsai-27B-dSpark-MLX-4bit-exact</a>
-            <p class="model-note">Exact-path drafter variant for the ternary Q2 full-Markov measurements.</p>
-          </article>
-        </div>
-
-        <p class="smaller-siblings">
-          <strong>Not just the 27B.</strong> Higgs runs the smaller 1-bit Bonsai checkpoints too, and they fly.
-          <a href="https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit">Bonsai-8B-mlx-1bit</a> decodes 2.3× faster on the default <code>qmv_fast</code> Metal kernel (bit-exact vs the CPU reference) at ~1.25&nbsp;GB residency, and
-          <a href="https://huggingface.co/prism-ml/Bonsai-1.7B-mlx-1bit">Bonsai-1.7B-mlx-1bit</a> fits in ~260&nbsp;MB. Same binary, same <code>higgs serve</code>, just a smaller <code>--model</code>.
-        </p>
-
-        <p class="reproduce-note">
-          Full methodology, the JSON output contract, and the ternary Q2 path are in
-          <a href="benchmarking.md">benchmarking.md</a>,
-          <a href="BONSAI_Q1.md">BONSAI_Q1.md</a>, and
-          <a href="TERNARY_DSPARK_ROW2.md">TERNARY_DSPARK_ROW2.md</a>.
-          Absolute tok/s is thermally sensitive; quote <code>accept_len</code> and paired back-to-back runs on a non-throttling machine.
-        </p>
-      </section>
-
-      <section id="about" class="section about reveal" aria-labelledby="about-title">
-        <div class="section-label">07 / Author</div>
-        <h2 id="about-title">dusterbloom</h2>
-
-        <div class="about-grid">
-          <p class="about-lead">
-            Independent engineer working on fast, dependency-free local inference on Apple Silicon. I build and contribute the MLX kernels and speculative-decoding paths that this report measures.
-          </p>
-          <div class="about-body">
-            <p>
-              Most of the work behind these numbers landed as pull requests to <a href="https://github.com/panbanda/higgs">panbanda/higgs</a>: runtime JIT Metal kernels that run Bonsai-Q1 <code>bits=1</code> on vanilla MLX, DFlash/dSpark speculative decoding for the Qwen3.5 and Qwen3.6 families, streaming tool-call deltas, disk-backed prefix caching, and runtime model load/unload endpoints.
-            </p>
-            <p>
-              This site is the evidence ledger for the Bonsai-27B dSpark campaign: chat first, commits second, benchmarks last. Numbers are measured before they are claimed, and defaults follow the evidence.
-            </p>
-            <div class="about-links">
-              <a href="https://github.com/dusterbloom">github.com/dusterbloom</a>
-              <a href="https://github.com/dusterbloom/higgs">dusterbloom/higgs</a>
-              <a href="https://github.com/panbanda/higgs/pulls?q=author%3Adusterbloom">PRs to panbanda/higgs</a>
-            </div>
+        <div class="model-panel">
+          <h3>Artifacts</h3>
+          <div class="models-grid">
+            <a href="https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit">
+              <span>1-bit Q1 target</span>
+              prism-ml/Bonsai-27B-mlx-1bit
+            </a>
+            <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-27B-mlx-2bit">
+              <span>2-bit Q2 target</span>
+              prism-ml/Ternary-Bonsai-27B-mlx-2bit
+            </a>
+            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit">
+              <span>Q1 drafter</span>
+              peppi314/Bonsai-27B-dSpark-MLX-4bit
+            </a>
+            <a href="https://huggingface.co/peppi314/Bonsai-27B-dSpark-MLX-4bit-exact">
+              <span>Q2 exact drafter</span>
+              peppi314/Bonsai-27B-dSpark-MLX-4bit-exact
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="section references reveal" aria-labelledby="refs-title">
-        <div class="section-label">08 / Review packet</div>
-        <h2 id="refs-title">Primary notes</h2>
-        <div class="ref-grid">
-          <a href="BONSAI_Q1.md">BONSAI_Q1.md</a>
-          <a href="DSPARK_MLX_DESIGN.md">DSPARK_MLX_DESIGN.md</a>
-          <a href="TERNARY_DSPARK_ROW2.md">TERNARY_DSPARK_ROW2.md</a>
-          <a href="benchmarking.md">benchmarking.md</a>
+      <section class="section about reveal" aria-labelledby="about-title">
+        <div class="section-head compact">
+          <p class="eyebrow">07 / Author</p>
+          <h2 id="about-title">Built by dusterbloom.</h2>
+          <p>
+            Independent Apple Silicon inference work: MLX kernels, speculative decode paths, streaming deltas, disk-backed prefix caching, and runtime model management in Higgs.
+          </p>
+        </div>
+        <div class="link-row">
+          <a href="https://github.com/dusterbloom">GitHub</a>
+          <a href="https://x.com/dusterbloom">X / dusterbloom</a>
+          <a href="https://github.com/dusterbloom/higgs">Higgs fork</a>
+          <a href="https://github.com/panbanda/higgs/pulls?q=author%3Adusterbloom">PRs to panbanda/higgs</a>
+          <a href="BONSAI_Q1.md">Q1 notes</a>
+          <a href="TERNARY_DSPARK_ROW2.md">Q2 notes</a>
+          <a href="benchmarking.md">Benchmarking</a>
+        </div>
+      </section>
+
+      <section class="section credits reveal" aria-labelledby="credits-title">
+        <div class="section-head compact">
+          <p class="eyebrow">08 / Credits</p>
+          <h2 id="credits-title">Built in the open.</h2>
+          <p>
+            Bonsai artifacts by PrismML. Runtime and benchmark work by dusterbloom through Higgs, MLX kernels, and the dSpark evidence trail.
+          </p>
+        </div>
+        <div class="link-row">
+          <a href="https://x.com/dusterbloom">x.com/dusterbloom</a>
+          <a href="https://github.com/dusterbloom">github.com/dusterbloom</a>
+          <a href="https://huggingface.co/prism-ml">PrismML on Hugging Face</a>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>BonsaiMeetsHiggs / measured before claimed / defaults follow evidence</p>
+      <p>BonsaiMeetsHiggs / defaults follow evidence</p>
       <a href="#top">Back to top</a>
     </footer>
 
-    <script defer src="script.js?v=3"></script>
+    <script defer src="script.js?v=4"></script>
   </body>
 </html>
