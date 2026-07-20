@@ -39,7 +39,7 @@
             <span>+ HIGGS</span>
           </h1>
           <p class="hero-copy">
-            PrismML ships Bonsai as MLX artifacts. Higgs runs them through the dSpark path those artifacts don’t use by default — a speculative default for Q1, and an exact row2/head default for ternary Q2 that reaches close to 1.5×.
+            PrismML ships Bonsai as MLX artifacts. Higgs runs them through the dSpark path those artifacts don’t use by default: a speculative default for Q1, and an exact row2/head default for ternary Q2 that reaches close to 1.5×.
           </p>
         </div>
       </section>
@@ -86,7 +86,7 @@
           </article>
         </div>
 
-        <p class="compare-lead">Same 27B model, same M4&nbsp;Max, <code>temperature=0</code> — so the absolute tok/s are directly comparable. Both paths land at ~1.46×, but 1-bit is faster in raw throughput at every stage.</p>
+        <p class="compare-lead">Same 27B model, same M4&nbsp;Max, <code>temperature=0</code>, so the absolute tok/s are directly comparable. Both paths land at ~1.46×, but 1-bit is faster in raw throughput at every stage.</p>
         <div class="throughput-bars" aria-label="Absolute decode throughput, AR vs dSpark, 1-bit vs 2-bit">
           <div class="tb-row">
             <span class="tb-label">1-bit AR</span>
@@ -283,7 +283,7 @@ hf download peppi314/Bonsai-27B-dSpark-MLX-4bit</code></pre>
           <article>
             <span>03 / Serve</span>
             <h3>Row4 / TG-LUT default on</h3>
-            <p>The validated row4 verifier path is the default for affine 1-bit checkpoints — no flags needed.</p>
+            <p>The validated row4 verifier path is the default for affine 1-bit checkpoints. No flags needed.</p>
             <pre><code>./target/release/higgs serve \
   --model &lt;bonsai-q1-dir&gt; --port 8899</code></pre>
           </article>
@@ -330,7 +330,7 @@ HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
         </div>
 
         <p class="smaller-siblings">
-          <strong>Not just the 27B.</strong> Higgs runs the smaller 1-bit Bonsai checkpoints too — and they fly.
+          <strong>Not just the 27B.</strong> Higgs runs the smaller 1-bit Bonsai checkpoints too, and they fly.
           <a href="https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit">Bonsai-8B-mlx-1bit</a> decodes 2.3× faster on the default <code>qmv_fast</code> Metal kernel (bit-exact vs the CPU reference) at ~1.25&nbsp;GB residency, and
           <a href="https://huggingface.co/prism-ml/Bonsai-1.7B-mlx-1bit">Bonsai-1.7B-mlx-1bit</a> fits in ~260&nbsp;MB. Same binary, same <code>higgs serve</code>, just a smaller <code>--model</code>.
         </p>
@@ -357,7 +357,7 @@ HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
               Most of the work behind these numbers landed as pull requests to <a href="https://github.com/panbanda/higgs">panbanda/higgs</a>: runtime JIT Metal kernels that run Bonsai-Q1 <code>bits=1</code> on vanilla MLX, DFlash/dSpark speculative decoding for the Qwen3.5 and Qwen3.6 families, streaming tool-call deltas, disk-backed prefix caching, and runtime model load/unload endpoints.
             </p>
             <p>
-              This site is the evidence ledger for the Bonsai-27B dSpark campaign — chat first, commits second, benchmarks last. Numbers are measured before they are claimed, and defaults follow the evidence.
+              This site is the evidence ledger for the Bonsai-27B dSpark campaign: chat first, commits second, benchmarks last. Numbers are measured before they are claimed, and defaults follow the evidence.
             </p>
             <div class="about-links">
               <a href="https://github.com/dusterbloom">github.com/dusterbloom</a>
