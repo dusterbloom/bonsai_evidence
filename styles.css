@@ -282,6 +282,22 @@ h3 {
   font-size: 0.92rem;
 }
 
+.smaller-siblings {
+  margin-top: 22px;
+  max-width: 70rem;
+  border-left: 4px solid var(--green);
+  padding: 16px 0 16px 18px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.42;
+}
+
+.smaller-siblings strong { color: var(--ink); }
+.smaller-siblings a { color: var(--green); }
+.smaller-siblings code,
+.about-body code,
+.reproduce-note code { font-family: var(--mono); font-size: 0.86rem; }
+
 .reproduce-note {
   margin-top: 22px;
   max-width: 70rem;

@@ -293,6 +293,12 @@ HIGGS_BONSAI_SYMMETRIC_Q1=0   # keep bias tensors</code></pre>
           </article>
         </div>
 
+        <p class="smaller-siblings">
+          <strong>Not just the 27B.</strong> Higgs runs the smaller 1-bit Bonsai checkpoints too — and they fly.
+          <a href="https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit">Bonsai-8B-mlx-1bit</a> decodes 2.3× faster on the default <code>qmv_fast</code> Metal kernel (bit-exact vs the CPU reference) at ~1.25&nbsp;GB residency, and
+          <a href="https://huggingface.co/prism-ml/Bonsai-1.7B-mlx-1bit">Bonsai-1.7B-mlx-1bit</a> fits in ~260&nbsp;MB. Same binary, same <code>higgs serve</code>, just a smaller <code>--model</code>.
+        </p>
+
         <p class="reproduce-note">
           Full methodology, the JSON output contract, and the ternary Q2 path are in
           <a href="benchmarking.md">benchmarking.md</a>,
